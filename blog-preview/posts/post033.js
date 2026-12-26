@@ -60,7 +60,7 @@ export default
       {type: "img-button", label: "プロフィール写真", targetId: "2"},
       {type: "p", text: `小林玲衣奈`},
       {type: "p", text: `ニセテクスチャメンバー`},
-      {type: "p", text: `ここ2年ほど、10月になると紅白歌合戦の出演者を予想している。`, class: ["large-space-1"]},
+      {type: "p", text: `しいたけ占いは毎年上半期、下半期それぞれ終わった後に読みます。`, class: ["large-space-1"]},
       {type: "p", text: `banner design: 新`, class: ["footnote","large-space-1"]},
       {type: "divider"},
       {type: "p", text: `本記事、本サイトについてのお問い合わせは以下にお願いします。`},
