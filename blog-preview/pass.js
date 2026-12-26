@@ -7,7 +7,7 @@
 
 
 
-const PASSWORD = "1011";
+const PASSWORD = "1228";
 const MAX_ATTEMPTS = 10;
 
 let input;
