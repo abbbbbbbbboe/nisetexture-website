@@ -1,69 +1,56 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* 共通のスタイルは common.css（全ページ共通）に記載 */
 
-
-.scroll-container::-webkit-scrollbar {
-  width: 1px;
-
-}
-
-@media (hover: hover) {
-  .scroll-container:hover::-webkit-scrollbar {
-    width: 1px;
-
-  }
-}
-
-.scroll-container::-webkit-scrollbar-thumb {
-  background: transparent;
-  min-height: 40px;
-
-}
-@media (hover: hover) {
-  .scroll-container:hover::-webkit-scrollbar-thumb {
-    background: var(--scrollbar);
-    min-height: 40px;
-
-  }
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::selection {
-  background-color: var(--color);
-  color: var(--backgroundcolor);
-  font-weight: var(--fontw6);
-}
-
-
-
-
+/* ---------- common.css との差分（aboutのみ） ---------- */
 body {
-  margin: 0;
-  font-size: 16px;
-  font-family: "IBM Plex Sans", "IBM Plex Sans JP", sans-serif;
-  background: var(--backgroundcolor);
-  color: var(--color);
   height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-    -webkit-text-size-adjust: 100%; /* iOS Safari, Chrome for AndroidなどWebKit系ブラウザ */
-  text-size-adjust: 100%; /* 標準的な指定 */
 }
 
-
-p {
-  color: var(--color);
+.menu {
+  gap: 30px; /* .main-menuがなく、リンクが直接並ぶため */
 }
 
-a {
-  color: var(--link-color);
+.ebb {
+  @media screen and (min-width: 769px) {
+    width: 40%;
+  }
+}
+
+main {
+  @media screen and (min-width: 769px) {
+    grid-template-columns: 2fr 4fr 4fr;
+  }
+}
+
+.text-area {
+  overflow-y: auto;
+}
+
+.area-title {
+  @media screen and (min-width: 769px) {
+    height: 38px; /* 画像と文字を罫線に合わせるため */
+  }
+}
+
+/* .list-area button の指定に勝たせるため !important を付けている */
+.scroll-top-btn {
+  border: 1px dotted var(--btn-color) !important;
+  line-height: 28px !important;
+  transform: none !important;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .scroll-top-btn:hover {
+    border: 1px solid var(--btn-color) !important;
+  }
+}
+
+.lang-toggle-btn {
+  top: 52px;
+  right: 75px;
+  @media screen and (max-width: 768px) {
+    top: 77px;
+    right: 40px;
+  }
 }
 
 button {
@@ -71,227 +58,15 @@ button {
 }
 
 @media (hover: hover) {
-  .menu button:hover,
-  .btn:hover {
-    color: var(--color);
-  }
-}
-
-.scroll-top-btn {
-  background: var(--backgroundcolor);
-  border: 1px dotted var(--btn-color) !important;
-  background-color: var(--backgroundcolor);
-  width: 28px;
-  height: 28px;
-  top: 80px;
-  border-radius: 50%;
-  font-size: 1.2em;
-  font-weight: var(--fontw1);
-  text-indent: -1px;
-  line-height: 28px !important;
-  margin-top: 6px;
-  color: ver(--btn-color);
-  transform: scale(1, 1) !important;
-  text-indent: 1px;
-}
-
-@media (hover: hover) {
-  .scroll-top-btn:hover {
-    border: 1px solid var(--btn-color) !important;
-    color: ver(--btn-color);
-    font-weight: var(--fontw3) !important;
-  }
-  
   .text-links a:hover {
     color: var(--backgroundcolor);
     font-weight: var(--fontw3);
   }
 }
-  
-header {
-  height: 80px;
-  display: flex;
-  flex-direction: column;
-  background-size: 100%;
-  border-bottom: 1px solid var(--background-border-color);
-}
-
-.head1 {
-  display: flex;
-  border-bottom: 1px solid var(--background-border-color);
-}
-
-.site-title {
-  height: 40px;
-}
-
-.rogo {
-  height: 30px;
-  width: 210px;
-  margin-top: 5px;
-  margin-left: 37px;
-  stroke-width: 3px;
-  background: url('../img/rogo_1.svg');
-  background-repeat: no-repeat;
-  background-size: contain;
-}
-
-@media (hover: hover) {
-  .rogo:hover {
-    height: 30px;
-    margin-top: 5px;
-    margin-left: 37px;
-    stroke-width: 3px;
-    background: url('../img/rogo_2.png');
-    background-repeat: no-repeat;
-    background-size: contain;
-  }
-}
-
-.rogoyoko {
-  background-size: contain;
-}
-
-.rogoyoko img {
-  height: 30px;
-  margin-top: 5px;
-}
-
-.youtube {
-  line-height: 40px;
-  letter-spacing: 0.1rem;
-  margin: 0 30px 0 auto;
-}
-
-.youtube a {
-  line-height: 24px;
-  text-decoration: none;
-  display: inline-block;
-  border: 1px solid var(--a-border-color);
-  border-radius: 13px;
-  padding: 0 7px 0 10px;
-  font-style: italic;
-  color: var(--color);
-  font-weight: var(--fontw3);
-  font-size: 1em;
-}
-@media (hover: hover) {
-  .youtube a:hover {
-    color: var(--backgroundcolor);
-    background-color: var(--color);
-    border: 1px solid var(--color);
-  }
-}
-
-/* 電光掲示板css↓ */
-.ebb {
-  width: 40%;
-  height: 40px;
-  font-size: 1em;
-  line-height: 40px;
-  text-decoration: none;
-  overflow: hidden;
-  border-left: 1px solid var(--background-border-color)
-}
-
-
-.ebb ul {
-  display: inline-block;
-  margin: 0;
-  padding-left: 100%;
-  white-space: nowrap;
-  /* 1広告 */
-  animation: Slide 45s linear infinite;
-  /* 2広告 */
-  /* animation: Slide 60s linear infinite; */
-}
-
-.ebb ul li {
-  display: inline-block;
-  color: #e1e1e1;
-  letter-spacing: 0.35rem;
-  transform: scale(0.9, 1);
-}
-
-.space {
-  width: 300px;
-}
-
-.ebb a {
-  text-decoration: none;
-  color: #e1e1e1;
-  letter-spacing: 0.3rem;
-}
-
-.ad a {
-  color: var(--color);
-}
-
-/* スクロールさせるアニメーション */
-@keyframes Slide {
-  0% {
-    transform: translateX(0)
-  }
-
-  100% {
-    transform: translateX(-100%)
-  }
-}
-
-/* 電光掲示板css↑ */
-
-main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 2fr 4fr 4fr;
-  height: 100%;
-}
-
-.menu {
-  height: 40px;
-  display: flex;
-  gap: 30px;
-  margin-left: 40px;
-}
-
-.menu span {
-  transform: scale(0.9, 1);
-}
 
 button {
-  font-family: "IBM Plex Sans", "IBM Plex Sans JP", sans-serif;
-  cursor: pointer
+  cursor: pointer;
 }
-
-.menu button {
-  background: none;
-  border: none;
-  font-size: 1em;
-  color: var(--menu-color);
-  font-weight: var(--fontw3);
-}
-
-.btn {
-  background: none;
-  border: none;
-  font-size: 1em;
-  font-family: "IBM Plex Sans", "IBM Plex Sans JP", sans-serif;
-  line-height: 40px;
-  text-decoration: none;
-  color: var(--menu-color);
-  font-weight: var(--fontw3);
-}
-
-.aboutbtn {
-  background: none;
-  border: none;
-  font-size: 1em;
-  font-family: "IBM Plex Sans", "IBM Plex Sans JP", sans-serif;
-  line-height: 40px;
-  text-decoration: none;
-  font-weight: var(--fontw6);
-}
-
 
 .list-area button,
 .list-area p {
@@ -315,19 +90,6 @@ button {
     color: var(--color);
     font-weight: var(--fontw4);
   }
-}
-
-.list-item {
-  font-weight: var(--fontw3);
-  
-}
-
-
-/* リスト用 */
-.list-item.active .list-title {
-  color: var(--color);
-  font-weight: var(--fontw6);
-  letter-spacing: 0.5rem;
 }
 
 @media (hover: hover) {
@@ -363,68 +125,6 @@ button {
   width: 100%;
 }
 
-/* メインエリア */
-
-.list-area,
-.image-area,
-.text-area {
-  display: flex;
-  background: repeating-linear-gradient(to bottom,
-      transparent,
-      transparent 39px,
-      var(--background-border-color) 39px,
-      var(--background-border-color) 40px);
-
-  width: 100%;
-  height: calc(100dvh - 81px);
-  ;
-  box-sizing: border-box;
-  position: relative;
-}
-
-.area-title {
-  position: sticky;
-  top: 0;
-  left: 0;
-  height: 38px;
-  width: 100%;
-  z-index: 10;
-  box-sizing: content-box;
-  margin: 0 auto 0 0;
-}
-
-.area-title a {
-  color: var(--area-title-color);
-  font-size: 1.3em;
-  line-height: 40px;
-  padding-left: 40px;
-  font-family: "Baskervville", serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-weight: var(--fontw6);
-  transform: scale(1, 0.95);
-  text-decoration: none;
-  cursor: default;
-  margin: 0 0 !important;
-}
-
-.list-container,
-.image-container,
-.text-container {
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-
-.list-area {
-  border-right: var(--area-border);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  position: relative;
-}
-
 .list-container {
   width: 100%;
   height: 100%;
@@ -432,43 +132,9 @@ button {
   padding-right: 40px;
 }
 
-.list-item {
-  font-size: 1em;
-  cursor: pointer;
-  transition: 0.2s;
-  line-height: 40px;
-  margin-bottom: 40px;
-  transform: scale(0.9, 1);
-  letter-spacing: 0.3rem;
-}
-
 .list-area .active {
   color: var(--color);
   font-weight: var(--fontw6);
-}
-
-
-
-.list-item span {
-  display: inline-block;
-  transition: letter-spacing 0.3s ease;
-}
-
-@media (hover: hover) {
-  .list-item:hover {
-    color: var(--color);
-  }
-}
-
-
-.image-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 0;
-  box-sizing: content-box;
-  border-right: var(--area-border);
-  position: relative;
 }
 
 .image-container {
@@ -487,8 +153,6 @@ button {
   letter-spacing: 0.25rem;
   margin-top: -5px;
 }
-
-
 
 .image-area img,
 .image-area video,
@@ -525,17 +189,9 @@ button {
   z-index: 0;
 }
 
-
-
 .member-slider img.frame.active {
   opacity: 1;
   z-index: 1;
-}
-
-
-.hover-overlay {
-  pointer-events: none;
-  z-index: 100;
 }
 
 .image-area iframe {
@@ -548,14 +204,6 @@ button {
   box-sizing: content-box;
 }
 
-/* 最後のエリアは右のボーダーなし */
-.text-area {
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  position: relative;
-}
-
 .text-area a {
   margin: 0 5px;
 }
@@ -564,33 +212,6 @@ button {
   padding: 0 30px;
   display: block;
   position: relative;
-}
-
-.lang-toggle-btn {
-  width: fit-content;
-  padding: 0px 7px;
-  border: 1px dotted var(--btn-color);
-  background: none;
-  cursor: pointer;
-  line-height: 18px;
-  border-radius: 9px;
-  font-size: 0.8em;
-  font-weight: var(--fontw3);
-  position: absolute;
-  top: 52px;
-  right: 75px;
-  color: var(--btn-color);
-  background-color: var(--backgroundcolor);
-  z-index: 999;
-}
-
-@media (hover: hover) {
-  .lang-toggle-btn:hover {
-    color: var(--btn-color);
-    background-color: var(--backgroundcolor);
-    border: 1px solid var(--btn-color);
-    font-weight: var(--fontw3);
-  }
 }
 
 .text-area p {
@@ -653,245 +274,7 @@ button {
   }
 }
 
-
-/* 初期状態では内容を非表示に */
-.list-area::before,
-.image-area::before,
-.text-area::before {
-  content: "";
-  display: block;
-}
-
-.scroll-extra {
-  display: block !important;
-  width: 100% !important;
-  height: 80px;
-  flex-shrink: 0;
-}
-
-.list-area,
-.image-area,
-.text-area {
-  position: relative;
-}
-
-
-
-
-
-.list-item.sub {
-  font-size: 0.9em;
-  opacity: 0.8;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .list-item.sub:hover {
-    opacity: 1;
-  }
-}
-
-.mobile-nav-btn {
-  display: none;
-}
-
-
 @media screen and (max-width: 768px) {
-
-
-  body {
-    font-size: 15px;
-    overflow: auto;
-  }
-
-  ::-webkit-scrollbar {
-    width: 0px;
-
-  }
-
-  header {
-    height: 107px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    z-index: 9999;
-    background-color: var(--backgroundcolor)
-  }
-
-
-  .head1 {
-    display: grid;
-    grid-template-columns: 160px auto auto;
-  }
-
-  .head1 .h:last-child {
-    grid-column: 1 / -1;
-  }
-
-
-  .site-title {
-    height: 35px;
-  }
-
-  .rogo {
-    height: 27px;
-    width: 160px;
-    margin-top: 6px;
-    margin-left: 10%;
-    stroke-width: 3px;
-    background-repeat: no-repeat;
-    background-size: contain;
-  }
-
-  @media (hover: hover) {
-    .rogo:hover {
-      height: 27px;
-      width: 160px;
-      margin-top: 6px;
-      margin-left: 15px;
-      stroke-width: 3px;
-      background: url('../img/rogo_1.svg');
-      background-repeat: no-repeat;
-      background-size: contain;
-    }
-  }
-
-  .rogoyoko {
-    margin-left: 20px;
-    background-size: contain;
-  }
-
-  .rogoyoko img {
-    height: 29px;
-    margin-top: 3px;
-  }
-
-  .youtube {
-    line-height: 35px;
-    letter-spacing: 0.1rem;
-    margin: 0 0 0 auto;
-    padding-right: 10px;
-  }
-
-  .youtube a {
-    line-height: 18px;
-    border-radius: 10px;
-    padding: 0 5px 0 5px;
-    font-style: italic;
-    font-size: 15px;
-    border: 1px solid var(--a-border-color);
-  }
-
-  @media (hover: hover) {
-    .youtube a:hover {
-      color: var(--color);
-      background-color: var(--backgroundcolor);
-    }
-  }
-
-
-  .menu {
-    height: 35px;
-    display: flex;
-    gap: 30px;
-    margin-left: 20px;
-  }
-
-  .btn {
-    background: none;
-    border: none;
-    font-size: 1em;
-    font-family: "IBM Plex Sans", "IBM Plex Sans JP", sans-serif;
-    line-height: 35px;
-    text-decoration: none;
-    color: var(--menu-color);
-  }
-
-  .aboutbtn {
-    background: none;
-    border: none;
-    font-size: 1em;
-    font-family: "IBM Plex Sans", "IBM Plex Sans JP", sans-serif;
-    line-height: 35px;
-    text-decoration: none;
-    color: var(--color);
-    font-weight: var(--fontw6);
-  }
-
-  .ebb {
-    width: 100vw;
-    height: 35px;
-    font-size: 1em;
-    line-height: 35px;
-    text-decoration: none;
-    overflow: hidden;
-    border-left: 0px;
-    border-top: 1px solid var(--background-border-color);
-  }
-  
-  .ebb ul {
-    /* 1広告 */
-    animation: Slide 60s linear infinite;
-    /* 2広告 */
-    /* animation: Slide 75s linear infinite; */
-  }
-
-  main {
-    grid-template-columns: none;
-    overflow-y: hidden;
-    position: relative;
-    top: 107px;
-    display: block;
-  }
-
-  .scroll-top-btn {
-    width: 20px;
-    height: 60px;
-    top: 251px;
-    line-height: 28px !important;
-    letter-spacing: 0 !important;
-    border-radius: 13px;
-    font-size: 1.5em;
-    font-weight: var(--fontw1);
-    text-indent: 0px;
-  }
-
-  @media (hover: hover) {
-    .scroll-top-btn:hover {
-      border: 1px dotted var(--btn-color);
-    }
-  }
-
-  .list-area,
-  .image-area,
-  .text-area {
-    display: flex;
-    background: repeating-linear-gradient(to bottom,
-        transparent,
-        transparent 34px,
-        var(--background-border-color) 34px,
-        var(--background-border-color) 35px);
-    width: 100%;
-    height: calc(100dvh - 106px);
-    box-sizing: border-box;
-    position: relative;
-    border-right: 0;
-    overflow-x: hidden;
-  }
-
-  .list-container,
-  .image-container,
-  .text-container {
-    background: repeating-linear-gradient(to bottom,
-        var(--backgroundcolor),
-        var(--backgroundcolor) 34px,
-        var(--background-border-color) 34px,
-        var(--background-border-color) 35px);
-    background-attachment: local;
-  }
-
-
   .list-area button,
   .list-area p {
     line-height: 35px;
@@ -918,60 +301,21 @@ button {
     width: max-content;
   }
 
-  /*  */
-  .area-title {
-    font-weight: 400;
-
-    height: 34px;
-    line-height: 35px;
-    margin: 0 auto 0 23px;
-    border-bottom: 1px solid var(--background-border-color);
-    
-  }
-
-  /* .area-title-imagetext {
-    margin-left: 23px;
-  } */
-
-  .area-title a {
-    padding-left: 20px;
-    line-height: 35px;
-  }
-
-  .list-area {
-    border-right: 0px;
-  }
-
   .list-container {
     width: 100%;
     height: 100%;
     padding-left: 45px;
     padding-right: 10px;
-
   }
-
-  .list-item {
-    line-height: 35px;
-    margin-bottom: 35px;
-    transform: scale(0.9, 1);
-    letter-spacing: 0.3rem;
-  }
-
-
-
 
   .image-container {
     padding-left: 45px;
     padding-right: 45px;
-
   }
 
   .mobile-random-image {
     margin: -1px auto 0 auto;
   }
-
-  /* 最後のエリアは右のボーダーなし */
-
 
   .text-container {
     padding: 0 20px 210px 40px;
@@ -988,18 +332,6 @@ button {
     margin-top: 7px;
   }
 
-  .lang-toggle-btn {
-    top: 77px;
-    right: 40px;
-    color: var(--btn-color);
-  }
-
-  @media (hover: hover) {
-    .lang-toggle-btn:hover {
-      border: 1px dotted var(--btn-color);
-    }
-  }
-  
   .text-ja {
     margin: 0;
     margin-left: -13px;
@@ -1054,67 +386,8 @@ button {
     font-size: 15px;
   }
 
-  @keyframes linkanime {
-
-    0%,
-    100% {
-      background-color: var(--color);
-      color: var(--backgroundcolor);
-    }
-
-    98% {
-      background-color: var(--backgroundcolor);
-      color: var(--color);
-    }
-
-  }
-
-  .text-links a,
-  .youtube a {
+  .text-links a {
     animation: linkanime 4s step-start infinite;
     animation-name: linkanime;
   }
-
-
-  /* ボタン */
-  .mobile-nav-btn {
-    position: absolute;
-    top: 107px;
-    height: 105px;
-    width: 35px;
-    z-index: 999;
-    background-color: var(--backgroundcolor);
-    writing-mode: vertical-rl;
-    text-decoration: none;
-    color: var(--color);
-    font-family: "Baskervville", serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-    font-weight: var(--fontw5);
-    font-size: 17px;
-    line-height: 35px;
-    display: none;
-  }
-
-  .mobile-nav-btn-text {
-    color: var(--area-title-color);
-    font-weight: var(--fontw5);
-    font-size: 1.2em;
-  }
-
-  /* 左右に配置 */
-  .prev {
-    left: 0px;
-    border: none;
-    border-right: 1px solid var(--background-border-color);
-    border-bottom: 1px solid var(--background-border-color);
-  }
-
-  .next {
-    right: 0px;
-    border: none;
-    border-left: 1px solid var(--background-border-color);
-    border-bottom: 1px solid var(--background-border-color);
-  }
-
 }

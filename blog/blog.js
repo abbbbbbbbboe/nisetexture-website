@@ -1354,3 +1354,5 @@ function adjustMediaSizes() {
 
 window.addEventListener("load", adjustMediaSizes);
 window.addEventListener('resize', adjustMediaSizes);
+
+window.adjustMediaSizes = adjustMediaSizes; // blogmobile.js から呼び出すため
